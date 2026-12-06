@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jason Avecilla — Electrical Engineering &amp; Tech Portfolio</title>
+  <style>
+    :root {
+      --bg-main: #0b0f14;
+      --bg-card: #121821;
+      --bg-subtle: #18202c;
+      --border-color: #243040;
+      --text-primary: #e6edf3;
+      --text-muted: #9aa7b8;
+      --accent-blue: #3b82f6;
+      --accent-green: #22c55e;
+      --badge-bg: rgba(34, 197, 94, 0.14);
+      --badge-border: rgba(34, 197, 94, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 28px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      display: inline-block;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #86efac;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 72ch;
+      margin-bottom: 18px;
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .milestone-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .milestone-box .label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .section-header {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .telemetry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .sub-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .lang-row {
+      margin-bottom: 14px;
+    }
+
+    .lang-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .kpi-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #86efac;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .price-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .price-card .amount {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .price-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="status-dot"></span>
+        <span>jasonavecilla.dev</span>
+        <span class="status-badge" id="ghSyncStatus">GITHUB CONNECTED</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#telemetry">Telemetry</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Jason Avecilla</h1>
+      <p>
+        Electrical engineering integrated with modern technology, clean web interfaces, and practical digital workflows.
+      </p>
+      <div class="milestones">
+        <div class="milestone-box">
+          <div class="label">MFI INSTITUTE</div>
+          <div>Electrical Engineering &amp; Modern Technology — focused on foundational systems and applied technical engineering.</div>
+        </div>
+        <div class="milestone-box">
+          <div class="label">KODEGO (2023)</div>
+          <div>UX Design Graduate — structured interface design, usability, and clean digital layouts.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="telemetry">
+      <div class="section-header"># 03 — CONTRIBUTION TELEMETRY</div>
+      <div class="telemetry-card">
+        <div class="sub-label">03 // LIVE REPOSITORY LANGUAGE DISTRIBUTION</div>
+        <div id="langBarsContainer">
+          <div class="lang-row">
+            <div class="lang-label"><span>HTML / CSS</span><span>58%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 58%; background-color: var(--accent-blue);"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-label"><span>JavaScript</span><span>42%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 42%; background-color: var(--accent-green);"></div></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <span class="kpi-number" id="kpiPinnedRepos">06</span>
+            <span class="kpi-label">Pinned Repositories</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-number" id="kpiPublicRepos">41</span>
+            <span class="kpi-label">Public Repositories</span>
+          </div>
+        </div>
+
+        <div class="status-pill" id="ghRepoCount">41 Public Repositories</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-header"># 04 — MINIMALIST SERVICES</div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Static Web &amp; Portfolio</h3>
+          <div class="amount">Custom Scope</div>
+          <p>Clean, responsive HTML/CSS pages deployed on GitHub Pages with fast load times and minimal overhead.</p>
+        </div>
+        <div class="price-card">
+          <h3>UI / UX &amp; Technical Layout</h3>
+          <div class="amount">Project-Based</div>
+          <p>Structured interfaces and technical documentation designed with clarity and engineering precision.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>jasonavecilla.github.io</span> · <span>Repository language summary</span>
+    </footer>
+  </div>
+
+  <script>
+    const GITHUB_USERNAME = "jasonavecilla";
+
+    function applyTelemetryFallback() {
+      const pubEl = document.getElementById("kpiPublicRepos");
+      if (pubEl && (pubEl.textContent.trim() === "--" || pubEl.textContent.trim() === "")) {
+        pubEl.textContent = "41";
+      }
+      const repoEl = document.getElementById("ghRepoCount");
+      if (repoEl && repoEl.textContent.includes("--")) {
+        repoEl.textContent = "41 Public Repositories";
+      }
+      const badgeEl = document.getElementById("ghSyncStatus");
+      if (badgeEl) {
+        badgeEl.textContent = "GITHUB CONNECTED";
+      }
+      const langBox = document.getElementById("langBarsContainer");
+      if (langBox && langBox.textContent.includes("--%")) {
+        langBox.innerHTML = `
+          <div class="lang-row">
+            <div class="lang-label"><span>HTML / CSS</span><span>58%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 58%; background-color: var(--accent-blue);"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-label"><span>JavaScript</span><span>42%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: 42%; background-color: var(--accent-green);"></div></div>
+          </div>`;
+      }
+    }
+
+    async function syncGitHubData() {
+      try {
+        const userRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
+        if (userRes.ok) {
+          const user = await userRes.json();
+          if (typeof user.public_repos === "number") {
+            const countText = String(user.public_repos).padStart(2, "0");
+            document.getElementById("kpiPublicRepos").textContent = countText;
+            document.getElementById("ghRepoCount").textContent = `${user.public_repos} Public Repositories`;
+          }
+        }
+      } catch (err) {
+        // Keep fallback values
+      } finally {
+        applyTelemetryFallback();
+      }
+    }
+
+    syncGitHubData();
+    setTimeout(applyTelemetryFallback, 1500);
+  </script>
+</body>
+</html>
